@@ -1,0 +1,7 @@
+/* Pellucid for LibreWolf: Safari-style layout, liquid-glass surfaces,
+ * window controls on the left. Edit the tokens in pellucid/tokens.css. */
+@import "pellucid/tokens.css";
+@import "pellucid/layout.css";
+@import "pellucid/controls.css";
+@import "pellucid/glass.css";
+@import "pellucid/popups.css";

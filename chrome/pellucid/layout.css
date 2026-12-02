@@ -1,0 +1,88 @@
+/* Layout: navigation row on top, tabs underneath, floating rounded page area. */
+
+#navigator-toolbox {
+  display: flex !important;
+  flex-direction: column !important;
+  border: 0 !important;
+  padding-bottom: 6px !important;
+}
+#nav-bar { order: -1 !important; }
+#titlebar { order: 0 !important; }
+#PersonalToolbar { order: 1 !important; }
+
+/* Navigation row. The left padding leaves room for the window controls. */
+#nav-bar {
+  --toolbar-bgcolor: transparent !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  min-height: 46px !important;
+  padding-block: 0 !important;
+  padding-inline: 92px 12px !important;
+  -moz-window-dragging: drag;
+}
+:root[inFullscreen] #nav-bar { padding-inline-start: 12px !important; }
+#nav-bar :is(toolbarbutton, #urlbar-container, #search-container, #nav-bar-overflow-button, toolbaritem) {
+  -moz-window-dragging: no-drag;
+}
+
+/* Centred address pill. */
+#urlbar-container {
+  flex: 1 1 auto !important;
+  max-width: 640px !important;
+  margin-inline: auto !important;
+  padding-block: 0 !important;
+}
+#urlbar { --urlbar-height: 30px; --urlbar-min-height: 30px; --urlbar-toolbar-height: 30px; font-family: var(--pw-font); }
+#urlbar:not([focused]) #urlbar-input { text-align: center !important; }
+#urlbar-background {
+  border: 0 !important;
+  border-radius: var(--pw-radius) !important;
+  background: var(--pw-pill) !important;
+  box-shadow: inset 0 0 0 0.5px var(--pw-hairline), var(--pw-shadow) !important;
+}
+#urlbar[focused] > #urlbar-background {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pw-accent) 45%, transparent), inset 0 0 0 0.5px var(--pw-accent) !important;
+}
+#urlbar-input, #urlbar-input::placeholder { color: var(--pw-ink); font-size: 13px; }
+#urlbar-input::placeholder { color: var(--pw-ink-2); }
+
+/* Tabs row: pill tabs, centred titles, no separators. */
+#TabsToolbar {
+  --toolbar-bgcolor: transparent !important;
+  background: transparent !important;
+  padding-inline: 10px !important;
+  -moz-window-dragging: drag;
+}
+:root { --tab-min-height: 30px !important; --tab-border-radius: 8px !important; }
+.tabbrowser-tab::before, .tabbrowser-tab::after { display: none !important; }
+.tab-background {
+  border: 0 !important;
+  border-radius: 8px !important;
+  margin-block: 2px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: 0 !important;
+}
+.tabbrowser-tab:hover:not([selected]) > .tab-stack > .tab-background { background: var(--pw-hover) !important; }
+.tabbrowser-tab[selected] > .tab-stack > .tab-background,
+.tab-background[selected] {
+  background: var(--pw-tab-active) !important;
+  box-shadow: var(--pw-shadow), inset 0 1px 0 var(--pw-rim) !important;
+}
+.tab-label-container { flex: 1 !important; justify-content: center !important; }
+.tab-text { font-family: var(--pw-font); font-size: 12px; color: var(--pw-ink-2); }
+.tabbrowser-tab[selected] .tab-text { color: var(--pw-ink); }
+.tab-close-button { border-radius: 6px !important; }
+#tabs-newtab-button, #new-tab-button { border-radius: 8px !important; }
+
+/* Floating, rounded page area. */
+#browser, #appcontent { background: transparent !important; }
+#tabbrowser-tabpanels {
+  margin: 0 8px 8px !important;
+  border-radius: var(--pw-radius) !important;
+  overflow: hidden !important;
+  box-shadow: 0 0 0 0.5px var(--pw-hairline), var(--pw-shadow-card) !important;
+  background: transparent !important;
+}
+#sidebar-box { background: transparent !important; }

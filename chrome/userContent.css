@@ -1,0 +1,30 @@
+/* Page-level styling: liquid-glass New Tab / Home. */
+@-moz-document url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+  :root {
+    --pw-glass: rgba(255, 255, 255, 0.32);
+    --pw-glass-hover: rgba(255, 255, 255, 0.46);
+    --pw-glass-shadow: 0 8px 26px rgba(24, 31, 45, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    --pw-glass-filter: blur(20px) saturate(150%);
+  }
+  .darkWallpaper, :root[lwt-newtab-brighttext] {
+    --pw-glass: rgba(18, 24, 38, 0.30);
+    --pw-glass-hover: rgba(25, 32, 48, 0.42);
+    --pw-glass-shadow: 0 8px 28px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  }
+
+  .search-wrapper content-search-handoff-ui,
+  .top-site-outer .tile,
+  .weather-forecast-widget,
+  .widgets-container .widget-wrapper > * {
+    background: var(--pw-glass) !important;
+    border: 0 !important;
+    border-radius: 18px !important;
+    box-shadow: var(--pw-glass-shadow) !important;
+    backdrop-filter: var(--pw-glass-filter) !important;
+    transition: background-color 160ms ease, transform 160ms ease !important;
+  }
+  .search-wrapper content-search-handoff-ui { --content-search-handoff-ui-background-color: transparent !important; }
+  .search-wrapper content-search-handoff-ui:hover,
+  .top-site-outer:is(:hover, :focus-within) .tile { background: var(--pw-glass-hover) !important; }
+  .top-site-outer:is(:hover, :focus-within) .tile { transform: translateY(-1px); }
+}

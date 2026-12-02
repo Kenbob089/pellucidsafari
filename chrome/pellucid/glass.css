@@ -1,0 +1,42 @@
+/* Liquid glass for the browser frame: translucent tint, top sheen, bright rim,
+ * soft shadows. Real see-through needs OS support (Mica on Windows 11, vibrancy
+ * on macOS); without it you still get the tinted, layered look. */
+
+#navigator-toolbox {
+  background:
+    linear-gradient(180deg, var(--pw-sheen-top), rgba(255, 255, 255, 0) 70%),
+    var(--pw-chrome) !important;
+  box-shadow: inset 0 1px 0 var(--pw-rim) !important;
+  color: var(--pw-ink) !important;
+}
+
+/* Soft glass chips for toolbar buttons on hover. */
+#nav-bar toolbarbutton:not([disabled]):hover > .toolbarbutton-icon,
+#nav-bar toolbarbutton:not([disabled]):hover > .toolbarbutton-badge-stack {
+  background: transparent !important;
+}
+#nav-bar .toolbarbutton-1:not([disabled]):hover {
+  background: var(--pw-hover) !important;
+  box-shadow: inset 0 0.5px 0 var(--pw-rim) !important;
+}
+#nav-bar .toolbarbutton-1:not([disabled]):hover:active { background: var(--pw-press) !important; }
+#nav-bar toolbarbutton { color: var(--pw-ink-2); }
+#nav-bar toolbarbutton:hover { color: var(--pw-ink); }
+
+/* Bookmarks bar as a quiet glass strip. */
+#PersonalToolbar {
+  --toolbar-bgcolor: transparent !important;
+  background: transparent !important;
+  padding-inline: 10px !important;
+}
+.bookmark-item:hover:not([disabled]) { background: var(--pw-hover) !important; border-radius: 6px !important; }
+
+/* Urlbar dropdown. */
+#urlbar[open] > #urlbar-background {
+  background: var(--pw-panel) !important;
+  backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: inset 0 0 0 0.5px var(--pw-hairline), inset 0 1px 0 var(--pw-rim), var(--pw-shadow-card) !important;
+}
+.urlbarView-row[selected] > .urlbarView-row-inner,
+.urlbarView-row[selected] { background: var(--pw-accent) !important; color: #fff !important; border-radius: 8px !important; }
+.urlbarView-row[selected] * { color: #fff !important; fill: #fff !important; }

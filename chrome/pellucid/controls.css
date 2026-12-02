@@ -1,0 +1,59 @@
+/* Window controls on the LEFT: close, minimise, maximise.
+ * Windows and Linux draw their own buttons, so they are moved and restyled here.
+ * macOS already places its native controls on the left. */
+
+@media (-moz-platform: windows), (-moz-platform: linux) {
+  :root:not([inFullscreen]) .titlebar-buttonbox-container {
+    position: fixed !important;
+    left: 14px !important;
+    right: auto !important;
+    top: 17px !important;
+    z-index: 100 !important;
+    height: 14px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    -moz-window-dragging: no-drag;
+  }
+  .titlebar-buttonbox { display: flex !important; align-items: center !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; }
+
+  /* Round, traffic-light style buttons with visible icons. */
+  .titlebar-button {
+    appearance: none !important;
+    box-sizing: border-box !important;
+    width: 13px !important; min-width: 13px !important; max-width: 13px !important;
+    height: 13px !important; min-height: 13px !important; max-height: 13px !important;
+    margin: 0 !important; padding: 0 !important;
+    border: 0 !important; border-radius: 50% !important;
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.22) !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    color: rgba(0, 0, 0, 0.58) !important;
+    font: 700 10px/1 var(--pw-font) !important;
+    position: relative !important;
+  }
+  .titlebar-button > .toolbarbutton-icon { display: none !important; }
+  .titlebar-button::before { content: none !important; }
+  .titlebar-button::after { display: block !important; line-height: 1 !important; }
+
+  /* Order: close, minimise, maximise/restore. */
+  .titlebar-close { order: -3 !important; background: #ff5f57 !important; }
+  .titlebar-min { order: -2 !important; background: #febc2e !important; }
+  .titlebar-max, .titlebar-restore { order: -1 !important; background: #28c840 !important; }
+
+  .titlebar-close::after { content: "\00D7"; font-size: 12px; }
+  .titlebar-min::after { content: "\2212"; font-size: 12px; }
+  .titlebar-max::after { content: "\25A1"; font-size: 9px; }
+  .titlebar-restore::after { content: "\2750"; font-size: 8px; }
+
+  .titlebar-button:hover { background-color: unset; filter: brightness(1.08) !important; }
+  .titlebar-button:active { filter: brightness(0.88) !important; }
+  .titlebar-close:hover { background: #ff5f57 !important; }
+  .titlebar-min:hover { background: #febc2e !important; }
+  .titlebar-max:hover, .titlebar-restore:hover { background: #28c840 !important; }
+
+  /* Greyed out when the window is inactive, like macOS. */
+  :root:-moz-window-inactive .titlebar-button:not(:hover) { background: #8a8d93 !important; opacity: 0.55; }
+}
+
+/* The fullscreen exit control stays where Firefox puts it. */

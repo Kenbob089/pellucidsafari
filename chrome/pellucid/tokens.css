@@ -1,0 +1,49 @@
+/* Design tokens. Change --pw-level (0 to 1) to make the glass stronger or flatter. */
+:root {
+  --pw-level: 0.7;
+  --pw-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --pw-radius: 10px;
+
+  --pw-ink: #1d1d1f;
+  --pw-ink-2: rgba(29, 29, 31, 0.62);
+  --pw-accent: #0a84ff;
+
+  --pw-chrome: rgba(238, 240, 245, calc(0.50 + var(--pw-level) * 0.32));
+  --pw-sheen-top: rgba(255, 255, 255, calc(0.12 + var(--pw-level) * 0.22));
+  --pw-rim: rgba(255, 255, 255, 0.72);
+  --pw-pill: rgba(255, 255, 255, calc(0.34 + var(--pw-level) * 0.40));
+  --pw-tab-active: rgba(255, 255, 255, calc(0.50 + var(--pw-level) * 0.38));
+  --pw-panel: rgba(250, 251, 253, calc(0.60 + var(--pw-level) * 0.30));
+  --pw-hover: rgba(0, 0, 0, 0.07);
+  --pw-press: rgba(0, 0, 0, 0.12);
+  --pw-hairline: rgba(0, 0, 0, 0.10);
+  --pw-shadow: 0 1px 2px rgba(0, 0, 0, 0.10);
+  --pw-shadow-card: 0 6px 22px rgba(20, 24, 40, 0.14);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --pw-ink: #f5f5f7;
+    --pw-ink-2: rgba(245, 245, 247, 0.66);
+    --pw-chrome: rgba(40, 43, 52, calc(0.50 + var(--pw-level) * 0.32));
+    --pw-sheen-top: rgba(255, 255, 255, calc(0.05 + var(--pw-level) * 0.10));
+    --pw-rim: rgba(255, 255, 255, 0.20);
+    --pw-pill: rgba(255, 255, 255, calc(0.07 + var(--pw-level) * 0.08));
+    --pw-tab-active: rgba(255, 255, 255, calc(0.10 + var(--pw-level) * 0.10));
+    --pw-panel: rgba(38, 41, 50, calc(0.62 + var(--pw-level) * 0.28));
+    --pw-hover: rgba(255, 255, 255, 0.10);
+    --pw-press: rgba(255, 255, 255, 0.17);
+    --pw-hairline: rgba(255, 255, 255, 0.12);
+    --pw-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --pw-shadow-card: 0 6px 22px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* Hook Firefox's own variables so stock buttons follow the palette. */
+:root {
+  --toolbarbutton-border-radius: 8px !important;
+  --toolbarbutton-hover-background: var(--pw-hover) !important;
+  --toolbarbutton-active-background: var(--pw-press) !important;
+  --toolbarbutton-inner-padding: 7px !important;
+  --toolbar-field-focus-border-color: var(--pw-accent) !important;
+}
